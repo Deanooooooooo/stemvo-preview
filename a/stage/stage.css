@@ -1,0 +1,92 @@
+/* Ribbon scene. .rb-live = scrolling 3D stage; without it (reduced motion, no WebGL, no JS) a still version with the same words. */
+.v5{overflow-x:clip}
+.v5 .rb{position:relative;display:grid;grid-template-columns:minmax(0,1fr);background:#fff}
+.v5 .rb::before{content:"";position:absolute;top:0;bottom:0;left:var(--rail);right:var(--rail);border-left:1px solid var(--line);border-right:1px solid var(--line);pointer-events:none}
+.v5 .rb>.mesh{height:1150px;inset:0 0 auto;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.v5 .rb .v5-hero{background:none;overflow:visible;padding-bottom:96px}
+.v5 .rb .v5-hero::before{display:none}
+.v5 .rb .hero-grid{display:block;position:relative}
+.v5 .rb .hero-copy{width:54%}
+.v5 .rb-slot{position:absolute;right:5%;top:46px;height:min(540px,62vh,40vw);aspect-ratio:.81}
+.v5 .rb-slot img{position:absolute;left:-12%;top:-10%;width:124%;height:120%;max-width:none}
+.rb-ready .rb-slot img{visibility:hidden}
+
+/* the words */
+.v5 .rb-say p{font-family:var(--sans)}
+.v5 .rb-place,.v5 .rb-card-title{font-size:15px;line-height:1.4;font-weight:500;color:var(--a1)}
+.v5 .rb-line{font-weight:600;font-size:clamp(24px,2.5vw,36px);line-height:1.22;letter-spacing:-.028em;color:var(--ink);text-wrap:balance}
+.v5 .rb-line span{white-space:nowrap;transition:color .3s}
+.v5 .is-speaking .rb-line span:not(.on){color:#7A8192}
+.v5 .rb-hear{appearance:none;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 18px;border:1px solid var(--line-2);border-radius:999px;background:#fff;color:var(--ink);font:500 15px/1 var(--sans);cursor:pointer;transition:border-color .2s;white-space:nowrap}
+.v5 .rb-hear:hover{border-color:var(--ink)}
+.v5 .rb-hear .v5-play-ico{color:var(--a1);border-left-width:8px;border-top-width:5px;border-bottom-width:5px}
+.v5 .rb-hear.is-playing .v5-play-ico{width:9px;height:10px;border-width:0 3px}
+
+/* the summary */
+.v5 .rb-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);width:min(1080px,100% - 48px);margin-inline:auto}
+.v5 .rb-card-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.v5 .rb-card-line rect{x:.5px;y:.5px;width:calc(100% - 1px);height:calc(100% - 1px);rx:24px;fill:none;stroke:var(--line-2);stroke-width:1;stroke-dasharray:1 1}
+.v5 .rb-card-mark{display:grid;place-items:center;padding:56px 0}
+.v5 .rb-card-slot{position:relative;height:min(360px,42vh);aspect-ratio:.81}
+.v5 .rb-card-slot img{position:absolute;left:-12%;top:-10%;width:124%;height:120%;max-width:none}
+.v5 .rb-card-text{align-self:center;padding:44px 52px 44px 48px;border-left:1px solid var(--line)}
+.v5 .rb-card-text p{font-size:18px;line-height:1.45;color:var(--ink-2)}
+.v5 .rb-card-text .rb-card-title{font-size:15px;color:var(--muted)}
+.v5 .rb-card-text .rb-card-want{font-size:31px;line-height:1.2;letter-spacing:-.025em;font-weight:600;color:var(--ink);margin:22px 0 24px;text-wrap:balance}
+.v5 .rb-card-text .rb-card-row{padding:13px 0;border-top:1px solid var(--line)}
+.v5 .rb-card-text .rb-card-row:last-child{padding-bottom:0}
+
+/* live stage: hero and pinned scene share one grid cell, so the canvas is there from the first pixel */
+.rb-live .v5 .rb{height:720vh}
+.rb-live .v5 .rb>.v5-hero,.rb-live .v5 .rb>.rb-pin{grid-area:1/1;align-self:start}
+.rb-live .v5 .rb>.v5-hero{z-index:2;pointer-events:none}
+.rb-live .v5 .rb .hero-copy>*{pointer-events:auto}
+.rb-live .v5 .rb-pin{position:sticky;top:0;height:100vh;overflow:clip;z-index:3;pointer-events:none}
+.rb-live .v5 .rb-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rb-live .v5 .rb-say{position:absolute;top:71svh;left:0;right:0;visibility:hidden;will-change:transform}
+.v5 .rb-say-in{width:min(var(--wrap),100% - 48px);margin-inline:auto;display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:32px;align-items:start}
+.v5 .rb-say .rb-place{padding-top:9px}
+.v5 .rb-say .rb-line{max-width:23em}
+.rb-live .v5 .rb-say button{pointer-events:auto}
+.rb-live .v5 .rb-card{position:absolute;left:0;right:0;top:calc(50svh + 26px);translate:0 -50%;visibility:hidden}
+.rb-live .v5 .rb-say img,.rb-live .v5 .rb-card img{display:none}
+@media (min-width:1081px){.v5 .rb .v5-hero h1{font-size:clamp(40px,5vw,72px)}}
+
+/* still version */
+html:not(.rb-live) .v5 .rb-canvas{display:none}
+html:not(.rb-live) .v5 .rb-pin{position:relative;z-index:1;padding-bottom:88px}
+html:not(.rb-live) .v5 .rb-say{padding:0 0 72px}
+html:not(.rb-live) .v5 .rb-say img{display:block;width:min(1100px,100%);height:auto;margin:0 auto 12px}
+
+/* sample board, now right after the journey */
+.v5 .rb-board{position:relative;padding:96px 0 104px;overflow:hidden;background:#fff}
+.v5 .rb-board::before{content:"";position:absolute;top:0;bottom:0;left:var(--rail);right:var(--rail);border-left:1px solid var(--line);border-right:1px solid var(--line);pointer-events:none}
+.v5 .rb-board .board-wrap{position:relative;width:min(560px,100%);margin-inline:auto;padding-top:0}
+.v5 .rb-board .board{box-shadow:none}
+
+@media (max-width:1080px){
+  .v5 .rb .v5-hero h1{font-size:clamp(40px,5.1vw,54px)}
+  .v5 .rb-slot{right:2%;top:60px}
+}
+@media (max-width:859px){
+  .v5 .rb .hero-copy{width:auto}
+  .v5 .rb-slot{position:relative;right:auto;top:auto;margin:30px auto 0;height:212px}
+  .v5 .rb .v5-lede{margin-top:32px}
+  .rb-live .v5 .rb{height:700vh}
+  .rb-live .v5 .rb-say{top:60svh}
+  .v5 .rb-say-in{display:block;width:min(560px,100% - 32px)}
+  .v5 .rb-say .rb-place{padding:0}
+  .v5 .rb-line{font-size:25px;margin:10px 0 18px!important}
+  .v5 .rb-card{display:block;width:min(440px,100% - 32px)}
+  .v5 .rb-card-mark{padding:34px 0 30px}
+  .v5 .rb-card-slot{height:200px}
+  .v5 .rb-card-text{border-left:0;padding:0 22px 22px}
+  .v5 .rb-card-text p{font-size:16px}
+  .v5 .rb-card-slot{height:200px}
+  .v5 .rb-card-text .rb-card-title{border-top:1px solid var(--line);padding-top:18px}
+  .v5 .rb-card-text .rb-card-want{font-size:23px;margin:12px 0 16px}
+  .v5 .rb-board{padding:64px 0 72px}
+}
+@media (max-width:720px){.v5 .rb .v5-hero{padding:100px 0 72px}.v5 .rb::before,.v5 .rb-board::before{display:none}.v5 .rb .eyebrow{margin-bottom:16px}}
+@media (max-width:859px) and (max-height:700px){.rb-live .v5 .rb-say{top:57svh}.v5 .rb-line{font-size:22px}.v5 .rb-card-slot{height:160px}.v5 .rb-card-mark{padding:22px 0}}
+@media (min-width:860px) and (max-height:700px){.v5 .rb-card-slot{height:230px}.v5 .rb-card-mark{padding:40px 0}.v5 .rb-card-text{padding-block:26px}}
