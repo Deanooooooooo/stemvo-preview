@@ -1,0 +1,120 @@
+.v5 {overflow-x:clip}
+.v5 .v5-hero {display:grid;grid-template-columns:100%;isolation:isolate;overflow:visible;padding:0}
+.v5 .v5-hero>.hero-grid,.journey {grid-area:1/1}
+.v5 .v5-hero>.hero-grid {align-self:start;padding:clamp(115px,15vh,168px) 0 42px;pointer-events:none;z-index:3}
+.hero-copy {pointer-events:auto}
+.v5 .hero-copy .w>span {animation:none;transform:none}
+.v5 .v5-hero>.board-wrap {width:min(590px,100% - 48px);margin:auto;padding:62px 0 96px;position:relative;z-index:2}
+.v5 .board-wrap .board {box-shadow:none;background:white;border-color:var(--line)}
+.journey {min-width:0;align-self:stretch}
+.stage {height:max(640px,100svh);position:sticky;top:0;overflow:hidden;--cx:calc(50% + min(26vw,327px));--cy:43%;--size:min(41svh,360px)}
+.aura,.instrument,.still,.arrival,.captions {position:absolute}
+.aura,.instrument,.captions {left:var(--cx);top:var(--cy);transform:translate(-50%,-50%)}
+.aura {mask-image:radial-gradient(closest-side,black 40%,transparent 100%);width:1050px;height:930px;background:radial-gradient(ellipse 42% 42% at 63% 35%,#e9dbfa 0%,transparent 100%),radial-gradient(ellipse 41% 39% at 39% 66%,#d1f6ed,transparent 100%);pointer-events:none}
+.instrument {width:min(100%,1262px);height:68%;pointer-events:none}
+.instrument canvas {display:block;width:100%;height:100%}
+.still {inset:0;background:center/auto var(--size) no-repeat url(mark.svg)}
+.live .still {display:none}
+.captions {top:calc(var(--cy) + var(--size)/2 + 42px);transform:translateX(-50%);width:min(43%,500px);text-align:center}
+.place,.arrival p:first-of-type {font:500 14px/1.4 var(--mono);letter-spacing:.025em;color:var(--a1)}
+.v5 .greeting p {font:450 21px/1.44 var(--sans);letter-spacing:-.02em;text-wrap:balance;margin:14px auto 22px}
+.greeting button {font:500 15px var(--sans);color:white;background:var(--a1);border:0;border-radius:28px;display:inline-flex;align-items:center;gap:11px;padding:12px 21px;cursor:pointer}
+.greeting button:hover {background:var(--a1-ink)}
+.greeting i {width:10px;height:12px;background:white;clip-path:polygon(0 0,100% 50%,0 100%)}
+.greeting .playing i {clip-path:none;background:linear-gradient(to right,white 35%,transparent 35% 65%,white 65%)}
+.arrival {width:min(540px,100% - 38px);top:54%;left:50%;transform:translate(-50%,-50%);border:1px solid var(--line-2);background:#ffffffeb;border-radius:24px;padding:236px 34px 32px;text-align:center}
+.v5 .arrival h3 {font-size:30px;margin-bottom:12px}
+.v5 .arrival p:nth-of-type(2) {border-block:1px solid var(--line);margin:24px 0 18px;padding:14px 0;color:var(--muted);font:14px var(--mono)}
+.v5 .arrival p:nth-of-type(3) {font-size:19px;font-weight:550;letter-spacing:-.02em}
+.v5 .arrival p:last-child {color:var(--muted);margin-top:5px}
+
+:is(.live,.loading) .greeting {position:absolute;width:100%;top:0}
+.loading .arrival,.loading .greeting:not(:first-child) {display:none}
+.journey:not(.live,.loading) .stage {height:auto;position:relative;display:flex;flex-direction:column;align-items:center;padding-top:100px;margin-left:53%;width:46%}
+.journey:not(.live,.loading) :is(.instrument,.captions,.arrival) {position:relative;transform:none;left:auto;top:auto;width:92%}
+.journey:not(.live,.loading) .aura {left:50%;top:260px}
+.journey:not(.live,.loading) .instrument {height:calc(var(--size) + 60px)}
+.journey:not(.live,.loading) .arrival {order:3;padding:32px 18px;margin:12px 0}
+.journey:not(.live,.loading) .greeting {padding:28px 0;border-bottom:1px solid var(--line)}
+@media(max-width:940px){
+  .v5 .v5-hero>.hero-grid {display:block;width:min(590px,100% - 40px);padding:104px 0 0}
+  .v5 .v5-hero>.journey {grid-area:auto}
+  .stage {--cx:50%;--cy:38%;--size:min(35svh,285px)}
+  .captions {width:min(500px,100% - 40px)}
+  .journey:not(.live,.loading) .stage {margin:auto;width:100%;padding-top:10px}
+  .v5 .greeting p {font-size:20px}
+  .v5 .arrival {padding:196px 20px 24px}
+  .v5 .arrival h3 {font-size:25px}
+  .v5 .arrival p:nth-of-type(3) {font-size:18px}
+  .v5 .arrival p:last-child {font-size:16px}
+}
+@media(max-height:700px){
+  .stage {--size:225px;--cy:39%}
+  .v5 .greeting p {font-size:18px;margin:10px auto 16px}
+}
+
+.v5 .greeting p {font-weight:430}
+.place {display:flex;align-items:center;justify-content:center;gap:16px}
+.place svg {width:clamp(54px,8vw,108px);height:24px;color:#987fad}
+.place svg:last-child {color:#41ae9b}
+.greeting button {transition:background .16s}
+@media(max-width:940px){
+  .v5 .v5-hero>.hero-grid {padding-top:96px}
+  .v5 .v5-hero .eyebrow {font-size:11px;margin-bottom:16px}
+  .v5 .hero-copy .v5-lede {font-size:16px;line-height:1.5;margin-top:18px;max-width:none}
+  .v5 .hero-copy .hero-actions {gap:8px;margin-top:22px}
+  .v5 .hero-copy .hero-actions .v5-btn-lg {flex:1 0 auto;padding:0 10px;font-size:14px;min-height:44px;height:44px}
+  .v5 .hero-copy .micro {margin-top:14px;font-size:13px}
+  .stage {overflow:hidden}
+  .loading .stage {--size:162px;--cy:115px}
+  .stage .aura {height:750px;width:820px;}
+  .place svg {width:66px}
+}
+
+.stage::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(white,transparent 16%,transparent 88%,white);z-index:0}
+.stage :is(.arrival,.instrument,.captions) {z-index:1}
+.journey:not(.live,.loading) .stage {overflow:visible}
+.journey:not(.live,.loading) .stage::after {display:none}
+@media(min-width:941px) and (max-width:1020px) {
+  .v5 .v5-hero>.hero-grid {grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-height:740px) {
+  .v5 .greeting p {font-size:18px;margin:10px auto 16px}
+}
+/* The base stylesheet stacks at 1080px. Keep the text hit area off the player. */
+@media(min-width:1021px) and (max-width:1080px){
+  .v5 .v5-hero>.hero-grid {grid-template-columns:57% 43%;gap:0}
+}
+
+/* The board follows the summary card, not the empty foot of the sticky stage. */
+.v5 .v5-hero>.journey.live~.board-wrap {margin-top:calc(var(--lift,0px)*-1)}
+
+/* Ribbons further down the page */
+.thread {position:absolute;pointer-events:none;z-index:2}
+.v5 .studio-controls {position:relative;z-index:3}
+.v5 .callcard {max-width:640px}
+@media(min-width:1081px){
+  /* Leave the line a lane between the card and the edge of the screen. */
+  .v5 .how-grid {padding-right:clamp(0px,calc(104px - max(24px,50vw - 600px)),80px)}
+}
+@media(max-width:720px){
+  .v5 .callcard {margin-right:32px}
+  .v5 .cc-head {font-size:11.5px;letter-spacing:-.02em;padding:16px 14px;white-space:nowrap}
+  .v5 .cc-feed .cc-ev {max-width:none;font-size:11px!important;letter-spacing:-.02em}
+}
+.v5 .app-window :is(.side-item,.v5-pill,.accent-text,.app-mark) {transition:background .45s,color .45s}
+.v5 .app-window .accent-text {transition-delay:.16s}
+.v5 .app-window .v5-pill {transition-delay:.26s}
+
+.v5 .closer {padding-top:96px}
+.v5 .closer .fold {z-index:1}
+.v5 .orb {width:300px;height:330px;margin-bottom:22px}
+.v5 .orb {background:center/auto 94% no-repeat url(mark.svg)}
+.threads .v5 .orb {background:none}
+.v5 .orb-core {width:72px;height:72px;border-color:transparent;box-shadow:0 1px 3px #28143c2e,0 10px 26px -8px #28143c66;transition:background .2s,transform .2s}
+.v5 .orb:hover .orb-core {transform:scale(1.05)}
+@media(max-width:720px){
+  .v5 .closer {padding-top:72px}
+  .v5 .orb {width:260px;height:270px;margin-bottom:18px}
+  .v5 .orb-core {width:64px;height:64px}
+}
